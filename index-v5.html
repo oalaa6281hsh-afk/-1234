@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محترف الرياضيات - Dr. Gomaa Abd Elfattah</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --gold: #f59e0b;
+            --gold-bg: #fef3c7;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --whatsapp: #16a34a;
+            --whatsapp-hover: #15803d;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            padding-bottom: 50px;
+        }
+
+        /* الهيدر */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 55px 20px 75px;
+            border-bottom-left-radius: 36px;
+            border-bottom-right-radius: 36px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "∑   π   √x   ∞   Δ   θ   ∫";
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            font-size: 1.4rem;
+            letter-spacing: 28px;
+            color: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+            direction: ltr;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fde68a;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero .en-name {
+            font-size: 1.15rem;
+            color: #93c5fd;
+            font-weight: 600;
+            direction: ltr;
+            margin-bottom: 14px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: #e2e8f0;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        /* الحاوية */
+        .container {
+            max-width: 860px;
+            margin: -42px auto 0;
+            padding: 0 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* بطاقة المكان */
+        .location-box {
+            background: var(--card);
+            border-radius: 18px;
+            padding: 20px 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            border-right: 6px solid var(--gold);
+        }
+
+        .location-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gold-bg);
+            color: #d97706;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .location-info .label {
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .location-info .address {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* قسم الصفوف */
+        .section-card {
+            background: var(--card);
+            border-radius: 22px;
+            padding: 28px 22px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 14px;
+        }
+
+        .grade-card {
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            user-select: none;
+        }
+
+        .grade-card:hover {
+            border-color: var(--accent);
+            background: #eff6ff;
+            transform: translateY(-3px);
+        }
+
+        .grade-card.active {
+            border-color: var(--accent);
+            background: #eff6ff;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.14);
+        }
+
+        .grade-symbol {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: #dbeafe;
+            color: var(--accent);
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .grade-card.active .grade-symbol {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .grade-name {
+            display: block;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* صندوق المواعيد */
+        .schedule-panel {
+            margin-top: 22px;
+            background: linear-gradient(to left, #eff6ff, #f8fafc);
+            border: 1.5px solid #bfdbfe;
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .schedule-panel.visible {
+            display: block;
+        }
+
+        .schedule-panel h3 {
+            color: var(--primary);
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        .schedule-time {
+            display: inline-block;
+            background: #ffffff;
+            border: 1px solid #93c5fd;
+            color: #1e40af;
+            font-size: 1.15rem;
+            font-weight: 800;
+            padding: 8px 20px;
+            border-radius: 12px;
+            margin: 8px 0 16px;
+        }
+
+        .schedule-note {
+            color: var(--text);
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(22, 163, 74, 0.22);
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--whatsapp-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-call {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+        }
+
+        .btn-call:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-fb {
+            background: #1877f2;
+            color: #ffffff;
+            padding: 11px 22px;
+            font-size: 0.98rem;
+        }
+
+        .btn-fb:hover {
+            background: #166fe5;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        /* الفوتر */
+        .footer {
+            text-align: center;
+            padding: 15px 10px;
+            color: var(--muted);
+        }
+
+        .footer-quote {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .footer-badge {
+            display: inline-block;
+            background: var(--gold-bg);
+            color: #b45309;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.85rem; }
+            .location-box { flex-direction: column; text-align: center; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="badge">محترف In mathematics</div>
+        <h1>أستاذ جمعة عبد الفتاح</h1>
+        <div class="en-name">Dr. Gomaa Abd Elfattah</div>
+        <p class="subtitle">لتدريس الرياضيات بكل أنواعها • الشرح والحلويات</p>
+    </header>
+
+    <main class="container">
+        <!-- بطاقة المكان -->
+        <div class="location-box">
+            <div class="location-icon">📍</div>
+            <div class="location-info">
+                <div class="label">المكان</div>
+                <div class="address">برمبال الجديده جنب سوبر ماركت حسام</div>
+            </div>
+        </div>
+
+        <!-- قسم الصفوف والمواعيد -->
+        <section class="section-card">
+            <h2 class="section-title">اختر الصف الدراسي لمعرفة المواعيد</h2>
+            <div class="grades-grid">
+                <div class="grade-card" onclick="selectGrade('prep1', this)">
+                    <div class="grade-symbol">√x</div>
+                    <span class="grade-name">أولى إعدادي</span>
+                </div>
+                <div class="grade-card" onclick="selectGrade('prep2', this)">
+                    <div class="grade-symbol">∠</div>
+                    <span class="grade-name">ثانية إعدادي</span>
+                </div>
+                <div class="grade-card" onclick="selectGrade('prep3', this)">
+                    <div class="grade-symbol">π</div>
+                    <span class="grade-name">ثالثة إعدادي</span>
+                </div>
+                <div class="grade-card" onclick="selectGrade('sec1', this)">
+                    <div class="grade-symbol">∞</div>
+                    <span class="grade-name">أولى ثانوي</span>
+                </div>
+            </div>
+
+            <div id="schedulePanel" class="schedule-panel">
+                <h3 id="panelTitle"></h3>
+                <div id="panelContent"></div>
+                <a id="panelAction" href="#" target="_blank" class="btn btn-whatsapp"></a>
+            </div>
+        </section>
+
+        <!-- بطاقة التواصل -->
+        <section class="section-card" style="text-align: center;">
+            <h2 class="section-title">للحجز والاستفسار</h2>
+            <div class="contact-actions">
+                <a href="https://wa.me/201061453313" target="_blank" class="btn btn-whatsapp">
+                    واتساب: 01061453313
+                </a>
+                <a href="tel:01061453313" class="btn btn-call">
+                    اتصال: 01061453313
+                </a>
+            </div>
+            <div class="divider"></div>
+            <a href="https://www.facebook.com" target="_blank" class="btn btn-fb">
+                تابعنا على فيسبوك
+            </a>
+        </section>
+
+        <!-- الفوتر -->
+        <footer class="footer">
+            <p class="footer-quote">ما يستر من منهج وطرق تدريس الرياضيات</p>
+            <span class="footer-badge">معنا توجد تفوق</span>
+        </footer>
+    </main>
+
+    <script>
+        const schedules = {
+            prep1: {
+                title: "مواعيد أولى إعدادي",
+                time: "الاثنين والخميس — الساعة 3:00",
+                isInquiry: false,
+                btnText: "احجز مكانك في أولى إعدادي (واتساب)",
+                waMsg: "السلام عليكم أستاذ جمعة، أريد حجز موعد أولى إعدادي (الاثنين والخميس الساعة 3:00)"
+            },
+            prep2: {
+                title: "مواعيد ثانية إعدادي",
+                time: "الاثنين والخميس — الساعة 4:00",
+                isInquiry: false,
+                btnText: "احجز مكانك في ثانية إعدادي (واتساب)",
+                waMsg: "السلام عليكم أستاذ جمعة، أريد حجز موعد ثانية إعدادي (الاثنين والخميس الساعة 4:00)"
+            },
+            prep3: {
+                title: "مواعيد ثالثة إعدادي",
+                time: "الاثنين والخميس — الساعة 5:00",
+                isInquiry: false,
+                btnText: "احجز مكانك في ثالثة إعدادي (واتساب)",
+                waMsg: "السلام عليكم أستاذ جمعة، أريد حجز موعد ثالثة إعدادي (الاثنين والخميس الساعة 5:00)"
+            },
+            sec1: {
+                title: "مواعيد أولى ثانوي",
+                note: "لمعرفة مواعيد مجموعات أولى ثانوي، اضغط على زر الاستفسار للتواصل المباشر:",
+                isInquiry: true,
+                btnText: "استفسار عن مواعيد أولى ثانوي",
+                waMsg: "السلام عليكم أستاذ جمعة، أريد الاستفسار عن مواعيد أولى ثانوي"
+            }
+        };
+
+        function selectGrade(gradeKey, cardEl) {
+            document.querySelectorAll('.grade-card').forEach(el => el.classList.remove('active'));
+            cardEl.classList.add('active');
+
+            const data = schedules[gradeKey];
+            const panel = document.getElementById('schedulePanel');
+            const titleEl = document.getElementById('panelTitle');
+            const contentEl = document.getElementById('panelContent');
+            const actionEl = document.getElementById('panelAction');
+
+            titleEl.textContent = data.title;
+            if (data.isInquiry) {
+                contentEl.innerHTML = `<p class="schedule-note">${data.note}</p>`;
+            } else {
+                contentEl.innerHTML = `<div class="schedule-time">${data.time}</div>`;
+            }
+
+            actionEl.textContent = data.btnText;
+            actionEl.href = "https://wa.me/201061453313?text=" + encodeURIComponent(data.waMsg);
+
+            panel.classList.add('visible');
+        }
+    </script>
+</body>
+</html>
